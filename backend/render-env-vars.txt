@@ -1,0 +1,69 @@
+# ===========================================
+# RENDER DEPLOYMENT ENVIRONMENT VARIABLES
+# ===========================================
+# Copy these variables to your Render service environment variables
+# DO NOT commit this file with real API keys
+
+# ===========================================
+# 🤖 AI CONFIGURATION (REQUIRED)
+# ===========================================
+OPENAI_API_KEY=your_openai_api_key_here
+
+# ===========================================
+# 🌐 SERVER CONFIGURATION (RENDER SPECIFIC)
+# ===========================================
+HOST=0.0.0.0
+PYTHONPATH=/app/back
+ENVIRONMENT=production
+DEBUG=false
+LOG_LEVEL=INFO
+
+# ===========================================
+# 🗄️ STORAGE CONFIGURATION
+# ===========================================
+CHROMA_DIR=/tmp/chroma_store
+UPLOAD_DIR=/tmp/temp_uploads
+
+# ===========================================
+# 🔊 AUDIO PROCESSING CONFIGURATION
+# ===========================================
+MAX_AUDIO_SIZE_MB=25
+MAX_RECORDING_TIME_MINUTES=5
+
+# ===========================================
+# 📄 FILE PROCESSING LIMITS
+# ===========================================
+MAX_PDF_SIZE_MB=50
+MAX_CSV_SIZE_MB=25
+
+# ===========================================
+# 📅 CALENDAR & TIME CONFIGURATION
+# ===========================================
+DEFAULT_TIMEZONE=UTC
+
+# ===========================================
+# 🔐 SECURITY CONFIGURATION
+# ===========================================
+CORS_ORIGINS=https://your-frontend-domain.onrender.com
+
+# ===========================================
+# 🐛 PERFORMANCE & MONITORING
+# ===========================================
+WORKERS=1
+TIMEOUT=300
+KEEPALIVE=2
+MALLOC_TRIM_THRESHOLD_=100000
+
+# ===========================================
+# 📊 OPTIONAL FEATURES TOGGLES
+# ===========================================
+ENABLE_CALENDAR=false
+ENABLE_EMAIL=false
+
+# ===========================================
+# 🔧 RENDER DEPLOYMENT NOTES
+# ===========================================
+# 1. Copy these variables to Render Environment Variables (not as a file)
+# 2. Replace 'your_openai_api_key_here' with your actual OpenAI API key
+# 3. Update CORS_ORIGINS with your actual frontend URL
+# 4. For Google services, upload credentials.json as a secret file

@@ -1,0 +1,42 @@
+# Core Framework
+fastapi>=0.104.1
+uvicorn[standard]>=0.24.0
+python-dotenv>=1.0.0
+python-multipart>=0.0.6
+
+# LangChain Core + Ecosystem
+langchain
+langchain-openai
+langchain-chroma
+langchain_community
+langchain-experimental
+langgraph
+
+# Vector Store
+chromadb
+
+# PDF + File Handling
+pypdf
+pandas
+
+# Embeddings + OpenAI API
+openai
+tiktoken
+
+# Web Search Tools (UPDATED)
+ddgs>=4.0.0
+requests
+beautifulsoup4
+wikipedia
+
+# Audio Tools
+gTTS
+
+# Google Tools
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+
+# Utilities
+aiofiles
+tabulate
