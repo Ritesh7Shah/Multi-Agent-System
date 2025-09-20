@@ -3,7 +3,7 @@ FROM python:3.11-slim
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
-ENV PYTHONPATH=/opt/render/project/src
+ENV PYTHONPATH=/opt/render/project/src/back
 
 WORKDIR /opt/render/project/src
 
@@ -30,11 +30,11 @@ COPY start_server.py .
 RUN chmod +x start_server.py
 
 # Expose port (Render will override this)
-EXPOSE $PORT
+EXPOSE 8000
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
-    CMD curl -f http://localhost:${PORT:-8000}/healthz || exit 1
+    CMD curl -f http://localhost:8000/healthz || exit 1
 
 # Start the application using our production script
 CMD ["python", "start_server.py"]

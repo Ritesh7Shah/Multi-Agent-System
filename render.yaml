@@ -1,12 +1,12 @@
 services:
-  # Backend API Service
+  # Backend API Service (Docker)
   - type: web
     name: ai-chatbot-backend
-    env: python
+    env: docker
     region: oregon
     plan: starter
-    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
-    startCommand: python start_server.py
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.7
@@ -33,13 +33,14 @@ services:
     # Add your secret environment variables in Render dashboard:
     # OPENAI_API_KEY, CORS_ORIGINS, etc.
 
-  # Frontend Static Site (optional)
+  # Frontend Service (Docker)
   - type: web
     name: ai-chatbot-frontend
-    env: static
+    env: docker
     region: oregon
-    buildCommand: cd frontend && npm install && npm run build
-    staticPublishPath: frontend/dist
+    plan: starter
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
     envVars:
       - key: VITE_API_BASE_URL
         fromService:

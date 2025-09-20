@@ -44,12 +44,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 # ----------------------
-# Static files for audio
+# Static files for audio and frontend
 # ----------------------
 UPLOAD_DIR = "temp_uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 app.mount("/audio", StaticFiles(directory=UPLOAD_DIR), name="audio")
+
+# Serve frontend static files (React build)
+FRONTEND_BUILD_DIR = os.path.join(os.path.dirname(__file__), "static")
+if os.path.exists(FRONTEND_BUILD_DIR):
+    app.mount("/", StaticFiles(directory=FRONTEND_BUILD_DIR, html=True), name="frontend")
 
 # ----------------------
 # Health Check
