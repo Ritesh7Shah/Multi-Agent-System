@@ -5,7 +5,7 @@ from langchain_openai import ChatOpenAI
 from langchain_core.tools import Tool
 from langchain import hub
 import logging
-from app.tools import send_email_wrapper  # Import the wrapper for email tool
+from .tools import send_email_wrapper  # Import the wrapper for email tool
 
 # --- Logging ---
 logger = logging.getLogger(__name__)
@@ -17,7 +17,7 @@ class AgentRouterState(TypedDict, total=False):
     result: Annotated[str, "Final output"]
 
 # --- Import tools ---
-from app.tools import (
+from .tools import (
     web_search, wikipedia_search, summarize_text, analyze_csv,
     transcribe_audio, text_to_speech, create_event, send_email
 )
@@ -32,7 +32,7 @@ except Exception as e:
     tool_calling_prompt = None  # Optional fallback logic
     
     
-from app.tools import send_email_wrapper  # Make sure this import is here
+from .tools import send_email_wrapper  # Make sure this import is here
 
 rag_tools = [
     Tool(name="web_search", func=web_search, description="Search the web"),

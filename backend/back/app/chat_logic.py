@@ -3,8 +3,8 @@ from langchain.prompts import PromptTemplate
 from langchain.chains import RetrievalQA
 from langchain_community.vectorstores import Chroma
 from langchain_openai import ChatOpenAI
-from app.rag_logic import get_vectorstore
-from app.advanced_agent import build_advanced_router  # Final advanced agent import
+from .rag_logic import get_vectorstore
+from .advanced_agent import build_advanced_router  # Final advanced agent import
 
 def get_chat_chain(user_id: str):
     vectordb = get_vectorstore(user_id)
