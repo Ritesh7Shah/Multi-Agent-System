@@ -56,6 +56,13 @@ app.mount("/audio", StaticFiles(directory=UPLOAD_DIR), name="audio")
 FRONTEND_BUILD_DIR = os.path.join(os.path.dirname(__file__), "static")
 if os.path.exists(FRONTEND_BUILD_DIR):
     app.mount("/", StaticFiles(directory=FRONTEND_BUILD_DIR, html=True), name="frontend")
+    
+# ----------------------
+# Mount frontend static files last so API routes are not overridden
+# ----------------------
+FRONTEND_BUILD_DIR = os.path.join(os.path.dirname(__file__), "static")
+if os.path.exists(FRONTEND_BUILD_DIR):
+     app.mount("/", StaticFiles(directory=FRONTEND_BUILD_DIR, html=True), name="frontend")
 
 # ----------------------
 # Health Check
